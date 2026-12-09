@@ -4,8 +4,11 @@ const http = require("node:http");
 const { readFile } = require("node:fs/promises");
 const path = require("node:path");
 
-const HOST = "127.0.0.1";
-const PORT = 8765;
+const PORT = Number(process.env.PORT || 8765);
+const HOST = process.env.PORT ? "0.0.0.0" : "127.0.0.1";
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  throw new Error("PORT must be a valid TCP port number.");
+}
 const ESPN_API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const SUPPORTED_LEAGUES = new Set(["eng.1", "uefa.champions", "uefa.europa", "uefa.europa.conf"]);
 const INDEX_FILE = path.join(__dirname, "index.html");
@@ -105,6 +108,5 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Football Hub: http://${HOST}:${PORT}`);
-  console.log("Press Ctrl+C to stop the local data service.");
+  console.log(`Football Hub listening on ${HOST}:${PORT}`);
 });

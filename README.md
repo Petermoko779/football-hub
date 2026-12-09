@@ -4,7 +4,7 @@ A lightweight dashboard for Premier League and UEFA club football fixtures, resu
 
 ## Run locally
 
-1. Install Node.js 18 or newer.
+1. Install Node.js 20 or newer.
 2. Double-click `start.bat`.
 3. The dashboard opens at <http://127.0.0.1:8765/>.
 
@@ -16,4 +16,10 @@ The local Node.js service retrieves football data from ESPN and serves the dashb
 - UEFA Champions League
 - UEFA Europa League
 - UEFA Conference League
+
+## Deploy on Render
+
+The repository includes a Render Blueprint (`render.yaml`). In Render, choose **New > Blueprint**, connect this GitHub repository, and deploy the `football-hub` service using the **Free** plan. Render provides a public `onrender.com` URL after deployment.
+
+Free Render services can spin down when idle, so the first request after a quiet period may take about a minute to respond.
 
